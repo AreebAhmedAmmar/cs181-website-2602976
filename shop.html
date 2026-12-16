@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Threadline</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">Threadline</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="shop-intro">
+      <h1>Shop the collection</h1>
+      <p>Browse every Threadline piece. Use the buttons or the search box to
+      narrow the list.</p>
+    </section>
+
+    <section id="shop-controls">
+      <h2>Find your piece</h2>
+
+      <div id="category-buttons">
+        <button type="button" data-category="All">All</button>
+        <button type="button" data-category="Tops">Tops</button>
+        <button type="button" data-category="Bottoms">Bottoms</button>
+        <button type="button" data-category="Outerwear">Outerwear</button>
+        <button type="button" data-category="Accessories">Accessories</button>
+      </div>
+
+      <label for="search-box">Search products</label>
+      <input type="search" id="search-box" name="search" placeholder="Type a product name">
+    </section>
+
+    <section id="products">
+      <h2>Products</h2>
+      <div id="product-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> Threadline. All rights reserved.</p>
+  </footer>
+</body>
+</html>
