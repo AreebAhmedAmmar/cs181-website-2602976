@@ -103,3 +103,91 @@ footer {
   background: var(--color-header-bg);
   color: var(--color-header-text);
 }
+
+/* Sections */
+section {
+  margin-bottom: 2rem;
+}
+
+/* Hero */
+#hero {
+  margin: 1rem 0 2rem;
+  padding: 2rem 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+}
+
+#hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+}
+
+#hero p {
+  margin: 0 0 1.5rem;
+  color: var(--color-muted);
+}
+
+/* Buttons */
+.btn,
+button[type="submit"] {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-accent);
+  color: #14213d;
+  border: 2px solid var(--color-accent);
+  border-radius: 0.6rem;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#category-buttons button {
+  padding: 0.5rem 1.1rem;
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-text);
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Product cards (filled in by JavaScript later) */
+#featured-products,
+#product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.card {
+  padding: 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--color-muted);
+}
