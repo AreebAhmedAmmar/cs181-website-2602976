@@ -57,3 +57,49 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+/* Header and navigation */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-header-bg);
+  color: var(--color-header-text);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-header-text);
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  color: var(--color-header-text);
+  text-decoration: none;
+}
+
+/* Footer */
+footer {
+  padding: 1rem;
+  text-align: center;
+  background: var(--color-header-bg);
+  color: var(--color-header-text);
+}
