@@ -1,1 +1,59 @@
 /* Threadline styles */
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap');
+
+/* Variables */
+:root {
+  --color-bg: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-text: #14213d;
+  --color-muted: #4a5568;
+  --color-accent: #fca311;
+  --color-border: #d5dbe6;
+  --color-header-bg: #14213d;
+  --color-header-text: #f4f6fa;
+}
+
+/* Dark mode colours (switched on later with JavaScript) */
+body.dark {
+  --color-bg: #0d1426;
+  --color-surface: #16213a;
+  --color-text: #f4f6fa;
+  --color-muted: #b6c0d4;
+  --color-border: #2a3858;
+  --color-header-bg: #080d1a;
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
