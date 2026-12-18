@@ -21,12 +21,12 @@
   },
   {
     "id": 3,
-    "name": "Ivory Short Kurta",
+    "name": "Black Short Kurta",
     "category": "Tops",
     "price": 2999,
     "sizes": ["M", "L", "XL"],
-    "colour": "Ivory",
-    "image": "images/kurta-ivory.jpg",
+    "colour": "Black",
+    "image": "images/kurta-black.jpg",
     "description": "A lightweight short kurta for hot summer days."
   },
   {
