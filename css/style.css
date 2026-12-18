@@ -15,6 +15,7 @@
   --color-header-text: #f4f6fa;
   --color-link: #1d4ed8;
   --color-link-visited: #6b21a8;
+  --color-error: #b00020;
 }
 
 /* Dark mode colours (switched on later with JavaScript) */
@@ -27,6 +28,7 @@ body.dark {
   --color-header-bg: #080d1a;
   --color-link: #8ab4ff;
   --color-link-visited: #c4a5f5;
+  --color-error: #ff8a8a;
 }
 
 /* Base */
@@ -257,5 +259,73 @@ textarea:focus {
   font-size: 2rem;
   font-weight: 700;
   color: var(--color-accent);
+}
+
+/* Forms */
+#contact-form {
+  max-width: 36rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+#search-box {
+  max-width: 22rem;
+}
+
+.error {
+  min-height: 1.2em;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+#form-status {
+  margin-top: 1rem;
+  font-weight: 500;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+th,
+td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+th {
+  background: var(--color-header-bg);
+  color: var(--color-header-text);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--color-bg);
 }
 
