@@ -1,1 +1,102 @@
-[]
+[
+  {
+    "id": 1,
+    "name": "Sandstone Oversized Kurta",
+    "category": "Tops",
+    "price": 3499,
+    "sizes": ["S", "M", "L", "XL"],
+    "colour": "Sand",
+    "image": "images/kurta-sand.jpg",
+    "description": "Heavy cotton kurta with a drop shoulder and side slits."
+  },
+  {
+    "id": 2,
+    "name": "Midnight Boxy Tee",
+    "category": "Tops",
+    "price": 1899,
+    "sizes": ["S", "M", "L", "XL"],
+    "colour": "Navy",
+    "image": "images/tee-navy.jpg",
+    "description": "A boxy cotton tee with a small embroidered logo."
+  },
+  {
+    "id": 3,
+    "name": "Ivory Short Kurta",
+    "category": "Tops",
+    "price": 2999,
+    "sizes": ["M", "L", "XL"],
+    "colour": "Ivory",
+    "image": "images/kurta-ivory.jpg",
+    "description": "A lightweight short kurta for hot summer days."
+  },
+  {
+    "id": 4,
+    "name": "Indigo Relaxed Trousers",
+    "category": "Bottoms",
+    "price": 2999,
+    "sizes": ["S", "M", "L", "XL"],
+    "colour": "Indigo",
+    "image": "images/trousers-indigo.jpg",
+    "description": "Wide-leg trousers with an elastic waist and deep pockets."
+  },
+  {
+    "id": 5,
+    "name": "Charcoal Cargo Shalwar",
+    "category": "Bottoms",
+    "price": 3299,
+    "sizes": ["M", "L", "XL"],
+    "colour": "Charcoal",
+    "image": "images/shalwar-charcoal.jpg",
+    "description": "A modern shalwar cut with cargo pockets."
+  },
+  {
+    "id": 6,
+    "name": "Olive Utility Pants",
+    "category": "Bottoms",
+    "price": 3499,
+    "sizes": ["S", "M", "L"],
+    "colour": "Olive",
+    "image": "images/pants-olive.jpg",
+    "description": "Straight-fit utility pants in durable twill."
+  },
+  {
+    "id": 7,
+    "name": "Terracotta Embroidered Hoodie",
+    "category": "Outerwear",
+    "price": 5499,
+    "sizes": ["S", "M", "L", "XL"],
+    "colour": "Terracotta",
+    "image": "images/hoodie-terracotta.jpg",
+    "description": "A fleece hoodie with hand-style embroidery on the sleeve."
+  },
+  {
+    "id": 8,
+    "name": "Black Long Waistcoat",
+    "category": "Outerwear",
+    "price": 4799,
+    "sizes": ["M", "L", "XL"],
+    "colour": "Black",
+    "image": "images/waistcoat-black.jpg",
+    "description": "A long waistcoat that goes over any kurta."
+  },
+  {
+    "id": 9,
+    "name": "Canvas Tote",
+    "category": "Accessories",
+    "price": 1299,
+    "sizes": ["One size"],
+    "colour": "Natural",
+    "image": "images/tote-natural.jpg",
+    "description": "A sturdy canvas tote with a printed Threadline label."
+  },
+  {
+    "id": 10,
+    "name": "Woven Bucket Hat",
+    "category": "Accessories",
+    "price": 1599,
+    "sizes": ["One size"],
+    "colour": "Beige",
+    "image": "images/hat-beige.jpg",
+    "description": "A soft woven hat with a wide brim for sunny days."
+  }
+]
