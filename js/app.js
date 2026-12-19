@@ -130,3 +130,34 @@ const setupDarkMode = () => {
 
 setupDarkMode();
 
+/* Footer year (BOM and Date) */
+const setFooterYear = () => {
+  const yearSpan = document.getElementById("year");
+
+  if (yearSpan) {
+    yearSpan.textContent = new Date().getFullYear();
+  }
+};
+
+setFooterYear();
+
+/* Back to top button (BOM: window scroll) */
+const setupBackToTop = () => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = "back-to-top";
+  button.textContent = "Top";
+  button.hidden = true;
+  document.body.append(button);
+
+  window.addEventListener("scroll", () => {
+    button.hidden = window.scrollY < 300;
+  });
+
+  button.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+};
+
+setupBackToTop();
+
