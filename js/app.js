@@ -161,3 +161,20 @@ const setupBackToTop = () => {
 
 setupBackToTop();
 
+/* Mobile menu */
+const setupMenu = () => {
+  const button = document.getElementById("menu-toggle");
+  const nav = document.getElementById("main-nav");
+
+  if (!button || !nav) {
+    return;
+  }
+
+  button.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    button.setAttribute("aria-expanded", String(isOpen));
+  });
+};
+
+setupMenu();
+

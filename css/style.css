@@ -406,3 +406,49 @@ tbody tr:nth-child(even) {
   display: none;
 }
 
+/* Mobile menu */
+.brand {
+  margin-right: auto;
+}
+
+#menu-toggle,
+#theme-toggle {
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  color: var(--color-header-text);
+  border: 1px solid var(--color-header-text);
+  border-radius: 0.5rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+#main-nav {
+  display: none;
+  flex-basis: 100%;
+}
+
+#main-nav.open {
+  display: block;
+}
+
+#main-nav ul {
+  flex-direction: column;
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 900px) {
+  #menu-toggle {
+    display: none;
+  }
+
+  #main-nav {
+    display: block;
+    flex-basis: auto;
+    order: 2;
+  }
+
+  #main-nav ul {
+    flex-direction: row;
+    padding-top: 0;
+  }
+}
