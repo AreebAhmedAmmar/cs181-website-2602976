@@ -452,3 +452,43 @@ tbody tr:nth-child(even) {
     padding-top: 0;
   }
 }
+
+/* Dark mode button */
+#theme-toggle {
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  color: var(--color-header-text);
+  border: 1px solid var(--color-header-text);
+  border-radius: 0.5rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  #theme-toggle {
+    order: 3;
+  }
+}
+
+/* Desktop header: logo left, links centre, dark mode button right */
+@media (min-width: 900px) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .brand {
+    order: 1;
+    margin-right: 0;
+  }
+
+  #main-nav {
+    order: 2;
+  }
+
+  #theme-toggle {
+    order: 3;
+    justify-self: end;
+  }
+}
