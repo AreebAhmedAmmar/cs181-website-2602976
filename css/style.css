@@ -379,3 +379,10 @@ tbody tr:nth-child(even) {
   color: var(--color-bg);
 }
 
+/* Dark mode button position on desktop */
+@media (min-width: 900px) {
+  #theme-toggle {
+    order: 3;
+  }
+}
+

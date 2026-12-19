@@ -106,3 +106,27 @@ const setupContactForm = () => {
 
 setupContactForm();
 
+/* Dark mode (remembered with localStorage) */
+const setupDarkMode = () => {
+  const button = document.getElementById("theme-toggle");
+
+  if (!button) {
+    return;
+  }
+
+  const applyTheme = (isDark) => {
+    document.body.classList.toggle("dark", isDark);
+    button.textContent = isDark ? "Light mode" : "Dark mode";
+  };
+
+  applyTheme(localStorage.getItem("theme") === "dark");
+
+  button.addEventListener("click", () => {
+    const isDark = !document.body.classList.contains("dark");
+    applyTheme(isDark);
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  });
+};
+
+setupDarkMode();
+
