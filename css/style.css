@@ -279,6 +279,7 @@ label {
 
 input[type="text"],
 input[type="email"],
+input[type="password"],
 input[type="search"],
 select,
 textarea {
@@ -492,3 +493,28 @@ tbody tr:nth-child(even) {
     justify-self: end;
   }
 }
+
+/* Admin table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+td button,
+#reset-products,
+#logout-button {
+  padding: 0.35rem 0.8rem;
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-text);
+  border-radius: 0.5rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+td button:hover,
+#reset-products:hover,
+#logout-button:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+

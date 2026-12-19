@@ -23,6 +23,25 @@ const renderProducts = (products, container) => {
   container.replaceChildren(...products.map((product) => createCard(product)));
 };
 
+/* Product data: admin changes in localStorage win over items.json */
+const loadProducts = async () => {
+  const saved = localStorage.getItem("adminProducts");
+
+  if (saved) {
+    try {
+      return JSON.parse(saved);
+    } catch (error) {
+      console.error("Saved products were damaged, loading the original list.", error);
+    }
+  }
+
+  const response = await fetch("data/items.json");
+  if (!response.ok) {
+    throw new Error(`Could not load products (status ${response.status})`);
+  }
+  return response.json();
+};
+
 const init = async () => {
   const productGrid = document.getElementById("product-grid");
   const featuredGrid = document.getElementById("featured-products");
@@ -33,11 +52,7 @@ const init = async () => {
   }
 
   try {
-    const response = await fetch("data/items.json");
-    if (!response.ok) {
-      throw new Error(`Could not load products (status ${response.status})`);
-    }
-    const products = await response.json();
+    const products = await loadProducts();
 
     if (productGrid) {
       renderProducts(products, productGrid);
@@ -178,3 +193,100 @@ const setupMenu = () => {
 
 setupMenu();
 
+/* Admin login and dashboard (demo only: the password is visible in this file) */
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "threadline123";
+
+const setupAdmin = () => {
+  const loginSection = document.getElementById("admin-login");
+  const dashboard = document.getElementById("admin-dashboard");
+
+  // Other pages have no admin section
+  if (!loginSection || !dashboard) {
+    return;
+  }
+
+  const tableBody = document.getElementById("product-rows");
+  let products = [];
+
+  const saveProducts = () => {
+    localStorage.setItem("adminProducts", JSON.stringify(products));
+  };
+
+  const renderTable = () => {
+    const rows = products.map((product) => {
+      const row = document.createElement("tr");
+
+      [product.name, product.category, `Rs ${product.price.toLocaleString()}`].forEach((text) => {
+        const cell = document.createElement("td");
+        cell.textContent = text;
+        row.append(cell);
+      });
+
+      const actionCell = document.createElement("td");
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.textContent = "Delete";
+      deleteButton.addEventListener("click", () => {
+        products = products.filter((item) => item.id !== product.id);
+        saveProducts();
+        renderTable();
+      });
+      actionCell.append(deleteButton);
+      row.append(actionCell);
+
+      return row;
+    });
+
+    tableBody.replaceChildren(...rows);
+  };
+
+  const loadTable = async () => {
+    try {
+      products = await loadProducts();
+      renderTable();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const showState = () => {
+    const loggedIn = localStorage.getItem("adminLoggedIn") === "yes";
+    loginSection.hidden = loggedIn;
+    dashboard.hidden = !loggedIn;
+    if (loggedIn) {
+      loadTable();
+    }
+  };
+
+  document.getElementById("login-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value;
+    const error = document.getElementById("login-error");
+
+    if (user === "" || pass === "") {
+      error.textContent = "Please enter both username and password.";
+    } else if (user === ADMIN_USER && pass === ADMIN_PASS) {
+      error.textContent = "";
+      localStorage.setItem("adminLoggedIn", "yes");
+      showState();
+    } else {
+      error.textContent = "Wrong username or password.";
+    }
+  });
+
+  document.getElementById("reset-products").addEventListener("click", () => {
+    localStorage.removeItem("adminProducts");
+    loadTable();
+  });
+
+  document.getElementById("logout-button").addEventListener("click", () => {
+    localStorage.removeItem("adminLoggedIn");
+    showState();
+  });
+
+  showState();
+};
+
+setupAdmin();

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Threadline</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">Threadline</a>
+    <button type="button" id="menu-toggle" aria-expanded="false">Menu</button>
+    <button type="button" id="theme-toggle">Dark mode</button>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="admin-login">
+      <h1>Admin login</h1>
+      <p>This is a demo login for the project. It runs in your browser only and is not real security.</p>
+      <form id="login-form" novalidate>
+        <div class="form-row">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username">
+        </div>
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password">
+        </div>
+        <button type="submit">Log in</button>
+        <p class="error" id="login-error"></p>
+      </form>
+    </section>
+
+    <section id="admin-dashboard" hidden>
+      <h1>Admin dashboard</h1>
+      <p>Changes are saved in this browser only (localStorage) and also show on the shop page.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Category</th><th>Price</th><th>Action</th></tr>
+          </thead>
+          <tbody id="product-rows"></tbody>
+        </table>
+      </div>
+      <p>
+        <button type="button" id="reset-products">Reset products</button>
+        <button type="button" id="logout-button">Log out</button>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> Threadline. All rights reserved.</p>
+  </footer>
+</body>
+</html>
