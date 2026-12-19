@@ -54,3 +54,55 @@ const init = async () => {
 };
 
 init();
+
+/* Contact form validation */
+const setupContactForm = () => {
+  const form = document.getElementById("contact-form");
+
+  // Other pages have no contact form
+  if (!form) {
+    return;
+  }
+
+  const fields = [
+    { id: "name", errorId: "name-error", message: "Please enter your full name." },
+    { id: "email", errorId: "email-error", message: "Please enter a valid email address." },
+    { id: "enquiry-type", errorId: "type-error", message: "Please choose an enquiry type." },
+    { id: "message", errorId: "message-error", message: "Please write a message." },
+  ];
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const isValid = (field, value) =>
+    field.id === "email" ? emailPattern.test(value) : value !== "";
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const status = document.getElementById("form-status");
+    let allGood = true;
+
+    fields.forEach((field) => {
+      const input = document.getElementById(field.id);
+      const error = document.getElementById(field.errorId);
+
+      if (isValid(field, input.value.trim())) {
+        error.textContent = "";
+      } else {
+        error.textContent = field.message;
+        allGood = false;
+      }
+    });
+
+    if (!allGood) {
+      status.textContent = "Please fix the errors above and try again.";
+      return;
+    }
+
+    // GitHub Pages has no server, so we show a thank-you message instead of sending data
+    const name = document.getElementById("name").value.trim();
+    status.textContent = `Thank you, ${name}! Your enquiry has been received.`;
+    form.reset();
+  });
+};
+
+setupContactForm();
+

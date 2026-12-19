@@ -373,3 +373,9 @@ tbody tr:nth-child(even) {
   }
 }
 
+/* Active category button */
+#category-buttons button.active {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
